@@ -370,9 +370,14 @@ colData(x, ...) <- value
       Get or set the row data. \code{value} is a \link{DataFrame} object.}
 
     \item{\code{colData(x)}, \code{colData(x) <- value}:}{Get or set the
-      column data. \code{value} is a \link{DataFrame} object. Row
-      names of \code{value} must be \code{NULL} or consistent with the
-      existing column names of \code{x}.}
+      column data. \code{value} is a \link{DataFrame} object with
+      \code{ncol(x)} rows in the order of the assay columns. Replacement
+      is positional. Row names in \code{value} become the column names
+      of \code{x} without reordering the assay data. To replace metadata
+      by sample name, check that the names match and put the rows of
+      \code{value} in \code{colnames(x)} order before assigning it. To
+      reorder the assays and metadata together, subset the columns of
+      \code{x}.}
 
     \item{\code{metadata(x)}, \code{metadata(x) <- value}:}{Get or set
       the experiment data. \code{value} is a \code{list} with arbitrary
