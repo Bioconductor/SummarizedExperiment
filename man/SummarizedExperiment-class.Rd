@@ -374,10 +374,10 @@ colData(x, ...) <- value
       \code{ncol(x)} rows in the order of the assay columns. Replacement
       is positional. Row names in \code{value} become the column names
       of \code{x} without reordering the assay data. To replace metadata
-      by sample name, check that the names match and put the rows of
-      \code{value} in \code{colnames(x)} order before assigning it. To
-      reorder the assays and metadata together, subset the columns of
-      \code{x}.}
+      by sample name, check that both name vectors contain the same sample
+      names with no duplicates. Put the rows of \code{value} in
+      \code{colnames(x)} order before assigning it. To reorder the assays
+      and metadata together, subset the columns of \code{x}.}
 
     \item{\code{metadata(x)}, \code{metadata(x) <- value}:}{Get or set
       the experiment data. \code{value} is a \code{list} with arbitrary
@@ -643,6 +643,13 @@ head(assay(se0))
 
 rowData(se0)
 colData(se0)
+
+## Put named replacement metadata in assay-column order:
+replacement <- colData(se0)[rev(seq_len(ncol(se0))), , drop=FALSE]
+samples <- colnames(se0)
+keys <- rownames(replacement)
+stopifnot(!anyDuplicated(samples), !anyDuplicated(keys), setequal(samples, keys))
+colData(se0) <- replacement[match(samples, keys), , drop=FALSE]
 
 se0[, se0$Treatment == "ChIP"]
 subset(se0, select = Treatment == "ChIP")
