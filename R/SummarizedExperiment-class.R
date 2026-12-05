@@ -892,6 +892,13 @@ setMethod("cbind", "SummarizedExperiment",
 
 .cbind.SummarizedExperiment <- function(args)
 {
+    nrows <- vapply(args, nrow, numeric(1))
+    bad <- which(nrows != nrows[1L])
+    if (length(bad)) {
+        i <- bad[1L]
+        stop("object ", i, " has ", nrows[i], " rows, but object 1 has ",
+             nrows[1L], " rows")
+    }
     if (is(args[[1L]], "RangedSummarizedExperiment")) {
         if (!.compare(lapply(args, rowRanges), TRUE))
             stop("'...' object ranges (rows) are not compatible")
