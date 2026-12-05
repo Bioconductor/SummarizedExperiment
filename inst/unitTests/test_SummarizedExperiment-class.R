@@ -455,6 +455,10 @@ test_colData_replacement_names <- function()
     colData(se) <- DataFrame(value=1:2)
     checkIdentical(colnames(se), c("a", "b"))
 
+    matching <- DataFrame(value=3:4, row.names=c("a", "b"))
+    colData(se) <- matching
+    checkIdentical(colData(se), matching)
+
     unnamed <- SummarizedExperiment(matrix(1:4, 2))
     colData(unnamed) <- mismatch
     checkIdentical(colnames(unnamed), c("b", "a"))
