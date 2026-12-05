@@ -445,3 +445,13 @@ test_SummarizedExperiment_assays_4d <- function()
     checkIdentical(A1, assays(se1, withDimnames=FALSE)[[1]])
 }
 
+
+test_preserve_explicit_metadata_names <- function()
+{
+    x <- matrix(1:9, 3, dimnames=list(letters[1:3], LETTERS[1:3]))
+    explicit <- data.frame(value=1:3, row.names=1:3)
+    implicit <- data.frame(value=1:3)
+    checkException(SummarizedExperiment(x, colData=explicit), silent=TRUE)
+    checkException(SummarizedExperiment(x, rowData=explicit), silent=TRUE)
+    checkIdentical(colnames(SummarizedExperiment(x, colData=implicit)), LETTERS[1:3])
+}
