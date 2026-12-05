@@ -459,6 +459,14 @@ new_SummarizedExperiment <- function(assays, names, rowData, colData,
     colnames
 }
 
+.as_metadata_DataFrame <- function(x)
+{
+    ans <- as(x, "DataFrame")
+    if (is.data.frame(x) && .row_names_info(x, type=1L) > 0L)
+        rownames(ans) <- rownames(x)
+    ans
+}
+
 SummarizedExperiment <- function(assays=SimpleList(),
                                  rowData=NULL, rowRanges=NULL,
                                  colData=DataFrame(),
@@ -472,7 +480,7 @@ SummarizedExperiment <- function(assays=SimpleList(),
 
     if (!missing(colData)) {
         if (!is(colData, "DataFrame"))
-            colData <- as(colData, "DataFrame")
+            colData <- .as_metadata_DataFrame(colData)
         if (is.null(rownames(colData)))
             rownames(colData) <- .get_colnames_from_first_assay(assays)
     } else if (length(assays) != 0L) {
@@ -501,7 +509,7 @@ SummarizedExperiment <- function(assays=SimpleList(),
             ans_rownames <- names(rowRanges)
         } else {
             if (!is(rowData, "DataFrame"))
-                rowData <- as(rowData, "DataFrame")
+                rowData <- .as_metadata_DataFrame(rowData)
             ans_rownames <- rownames(rowData)
             if (is.null(ans_rownames))
                 ans_rownames <- .get_rownames_from_first_assay(assays)
