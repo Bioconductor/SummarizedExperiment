@@ -461,9 +461,10 @@ new_SummarizedExperiment <- function(assays, names, rowData, colData,
 
 .as_metadata_DataFrame <- function(x)
 {
+    ans <- as(x, "DataFrame")
     if (is.data.frame(x) && .row_names_info(x, type=1L) > 0L)
-        return(DataFrame(x, row.names=rownames(x)))
-    as(x, "DataFrame")
+        rownames(ans) <- rownames(x)
+    ans
 }
 
 SummarizedExperiment <- function(assays=SimpleList(),
