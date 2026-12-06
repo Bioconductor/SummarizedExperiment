@@ -445,3 +445,10 @@ test_SummarizedExperiment_assays_4d <- function()
     checkIdentical(A1, assays(se1, withDimnames=FALSE)[[1]])
 }
 
+
+test_cbind_incompatible_row_counts <- function()
+{
+    se <- SummarizedExperiment(rowData=DataFrame(value=1:10))
+    msg <- tryCatch(cbind(se, se[1:5, ]), error=conditionMessage)
+    checkIdentical(msg, "object 2 has 5 rows, but object 1 has 10 rows")
+}
