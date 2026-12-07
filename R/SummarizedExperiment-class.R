@@ -562,6 +562,8 @@ setMethod("[", c("SummarizedExperiment", "ANY", "ANY"),
         return(x)
 
     if (!missing(i)) {
+        if (is.factor(i))
+            i <- as.character(i)
         if (is.character(i)) {
             fmt <- paste0("<", class(x), ">[i,] index out of bounds: %s")
             i <- .SummarizedExperiment.charbound(i, rownames(x), fmt)
@@ -575,6 +577,8 @@ setMethod("[", c("SummarizedExperiment", "ANY", "ANY"),
         }
     }
     if (!missing(j)) {
+        if (is.factor(j))
+            j <- as.character(j)
         if (is.character(j)) {
             fmt <- paste0("<", class(x), ">[,j] index out of bounds: %s")
             j <- .SummarizedExperiment.charbound(j, colnames(x), fmt)

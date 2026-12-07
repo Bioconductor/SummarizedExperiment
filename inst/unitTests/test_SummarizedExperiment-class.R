@@ -445,3 +445,13 @@ test_SummarizedExperiment_assays_4d <- function()
     checkIdentical(A1, assays(se1, withDimnames=FALSE)[[1]])
 }
 
+
+test_subset_factor_labels <- function()
+{
+    assay <- matrix(1:9, 3, dimnames=list(letters[1:3], LETTERS[1:3]))
+    se <- SummarizedExperiment(assay)
+    rows <- factor(c("c", "a"), levels=c("b", "a", "c"))
+    columns <- factor(c("C", "A"), levels=c("C", "A", "B"))
+    checkIdentical(assay(se[rows, columns]),
+                   assay(se[as.character(rows), as.character(columns)]))
+}
