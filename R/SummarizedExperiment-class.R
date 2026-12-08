@@ -144,6 +144,13 @@ setReplaceMethod("colData", c("SummarizedExperiment", "DataFrame"),
 {
     if (nrow(value) != ncol(x))
         stop("nrow of supplied 'colData' must equal ncol of object")
+    old_names <- colnames(x)
+    if (!is.null(old_names)) {
+        if (is.null(rownames(value)))
+            rownames(value) <- old_names
+        else if (!identical(rownames(value), old_names))
+            stop("rownames of supplied 'colData' must match colnames of object")
+    }
     x <- updateObject(x, check=FALSE)
     BiocGenerics:::replaceSlots(x, colData=value, check=FALSE)
 })

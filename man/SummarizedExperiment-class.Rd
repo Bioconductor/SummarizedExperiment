@@ -371,8 +371,9 @@ colData(x, ...) <- value
 
     \item{\code{colData(x)}, \code{colData(x) <- value}:}{Get or set the
       column data. \code{value} is a \link{DataFrame} object. Row
-      names of \code{value} must be \code{NULL} or consistent with the
-      existing column names of \code{x}.}
+      names of \code{value} must be identical to the existing column
+      names of \code{x} when both are non-\code{NULL}. Unnamed
+      \code{value} preserves any existing column names of \code{x}.}
 
     \item{\code{metadata(x)}, \code{metadata(x) <- value}:}{Get or set
       the experiment data. \code{value} is a \code{list} with arbitrary

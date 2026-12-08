@@ -445,3 +445,21 @@ test_SummarizedExperiment_assays_4d <- function()
     checkIdentical(A1, assays(se1, withDimnames=FALSE)[[1]])
 }
 
+
+test_colData_replacement_names <- function()
+{
+    se <- SummarizedExperiment(matrix(1:4, 2, dimnames=list(NULL, c("a", "b"))))
+    mismatch <- DataFrame(value=1:2, row.names=c("b", "a"))
+    checkException(colData(se) <- mismatch, silent=TRUE)
+
+    colData(se) <- DataFrame(value=1:2)
+    checkIdentical(colnames(se), c("a", "b"))
+
+    matching <- DataFrame(value=3:4, row.names=c("a", "b"))
+    colData(se) <- matching
+    checkIdentical(colData(se), matching)
+
+    unnamed <- SummarizedExperiment(matrix(1:4, 2))
+    colData(unnamed) <- mismatch
+    checkIdentical(colnames(unnamed), c("b", "a"))
+}
