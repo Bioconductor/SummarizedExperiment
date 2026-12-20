@@ -302,6 +302,18 @@ test_SummarizedExperiment_subset <- function()
         checkIdentical(colData(se1[,"a"]), colData(se1)["a",,drop=FALSE])
         checkException(se1[,letters], "j-index out of bounds", TRUE)
 
+        ## factor (https://github.com/Bioconductor/SummarizedExperiment/issues/89)
+        ## A factor subscript should behave exactly like the equivalent
+        ## character subscript, since dimnames<- already coerces factors to
+        ## characters.
+        checkIdentical(se1[factor(ridx),], se1[ridx,])
+        checkIdentical(se1[,factor(cidx)], se1[,cidx])
+        checkException(se1[factor(LETTERS),], "i-index out of bounds", TRUE)
+        checkException(se1[,factor(letters)], "j-index out of bounds", TRUE)
+        ## a factor subscript still needs real dimnames to match against
+        se_nodimnames <- se0
+        checkException(se_nodimnames[factor("B"),], "i-index out of bounds", TRUE)
+
         ## logical
         se1 <- se0
         dimnames(se1) <- list(LETTERS[seq_len(nrow(se1))],
@@ -354,6 +366,11 @@ test_SummarizedExperiment_subsetassign <- function()
         checkIdentical(colData(se0)[-(1:2),,drop=FALSE],
                        colData(se1)[-(1:2),,drop=FALSE])
         checkIdentical(c(metadata(se0), metadata(se0)), metadata(se1))
+        ## factor (https://github.com/Bioconductor/SummarizedExperiment/issues/89)
+        se1 <- se2 <- se0
+        se1[factor(c("A", "B")),] <- se1[c("B", "A"),]
+        se2[c("A", "B"),] <- se2[c("B", "A"),]
+        checkIdentical(se1, se2)
     }
 
     ## full replacement
