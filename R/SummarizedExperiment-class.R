@@ -562,7 +562,7 @@ setMethod("[", c("SummarizedExperiment", "ANY", "ANY"),
         return(x)
 
     if (!missing(i)) {
-        if (is.character(i)) {
+        if (is.character(i) || is.factor(i)) {
             fmt <- paste0("<", class(x), ">[i,] index out of bounds: %s")
             i <- .SummarizedExperiment.charbound(i, rownames(x), fmt)
         }
@@ -575,7 +575,7 @@ setMethod("[", c("SummarizedExperiment", "ANY", "ANY"),
         }
     }
     if (!missing(j)) {
-        if (is.character(j)) {
+        if (is.character(j) || is.factor(j)) {
             fmt <- paste0("<", class(x), ">[,j] index out of bounds: %s")
             j <- .SummarizedExperiment.charbound(j, colnames(x), fmt)
         }
@@ -636,7 +636,7 @@ setReplaceMethod("[",
     ans_metadata <- metadata(x)
 
     if (!missing(i)) {
-        if (is.character(i)) {
+        if (is.character(i) || is.factor(i)) {
             fmt <- paste0("<", class(x), ">[i,] index out of bounds: %s")
             i <- .SummarizedExperiment.charbound(i, rownames(x), fmt)
         }
@@ -663,7 +663,7 @@ setReplaceMethod("[",
     }
 
     if (!missing(j)) {
-        if (is.character(j)) {
+        if (is.character(j) || is.factor(j)) {
             fmt <- paste0("<", class(x), ">[,j] index out of bounds: %s")
             j <- .SummarizedExperiment.charbound(j, colnames(x), fmt)
         }

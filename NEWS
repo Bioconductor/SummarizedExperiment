@@ -1,3 +1,17 @@
+CHANGES IN VERSION 1.45.0
+-------------------------
+
+BUG FIXES
+
+    o Subsetting (and subset-assigning) a SummarizedExperiment by row or
+      column now accepts a factor subscript, not just a character one, and
+      treats it like the equivalent character subscript. Before this fix,
+      a factor subscript bypassed the rowname/colname matching entirely and
+      usually failed with a confusing "cannot subset by character when
+      rownames are NULL" error even when the object did have row/column
+      names (#89).
+
+
 CHANGES IN VERSION 1.44.0
 -------------------------
 
