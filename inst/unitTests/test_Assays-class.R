@@ -41,12 +41,12 @@ test_bind_higher_order_Assays <- function() {
     a1 <- Assays(l1)
     a2 <- Assays(l2)
 
-    target <- Map(arbind, l1, l2)
+    target <- Map(S4Arrays::arbind, l1, l2)
     current <- rbind(a1, a2)
     checkTrue(is(current, "SimpleAssays"))
     checkIdentical(as(target, "SimpleList"), as(current, "SimpleList"))
 
-    target <- Map(acbind, l1, l2)
+    target <- Map(S4Arrays::acbind, l1, l2)
     current <- cbind(a1, a2)
     checkTrue(is(current, "SimpleAssays"))
     checkIdentical(as(target, "SimpleList"), as(current, "SimpleList"))
@@ -59,12 +59,12 @@ test_bind_higher_order_Assays <- function() {
     a1 <- Assays(l1)
     a2 <- Assays(l2)
 
-    target <- Map(arbind, l1, l2[match(names(l2), names(l1))])
+    target <- Map(S4Arrays::arbind, l1, l2[match(names(l2), names(l1))])
     current <- rbind(a1, a2)
     checkTrue(is(current, "SimpleAssays"))
     checkIdentical(as(target, "SimpleList"), as(current, "SimpleList"))
 
-    target <- Map(acbind, l1, l2[match(names(l2), names(l1))])
+    target <- Map(S4Arrays::acbind, l1, l2[match(names(l2), names(l1))])
     current <- cbind(a1, a2)
     checkTrue(is(current, "SimpleAssays"))
     checkIdentical(as(target, "SimpleList"), as(current, "SimpleList"))
@@ -79,10 +79,10 @@ test_bind_error_on_incompatible_dimension_Assays <- function() {
 
     ## arbind
     checkException(rbind(a1, a2), silent = TRUE)
-    checkException(arbind(l1[[1]], l2[[1]]), silent = TRUE)
+    checkException(S4Arrays::arbind(l1[[1]], l2[[1]]), silent = TRUE)
 
     ## acbind
     checkException(cbind(a1, a2), silent = TRUE)
-    checkException(acbind(l1[[1]], l2[[1]]), silent = TRUE)
+    checkException(S4Arrays::acbind(l1[[1]], l2[[1]]), silent = TRUE)
 }
 
