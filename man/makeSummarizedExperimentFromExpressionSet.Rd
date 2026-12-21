@@ -39,8 +39,9 @@ geneRangeMapper(txDbPackage, key = "ENTREZID")
     An \link[Biobase]{ExpressionSet} object.
   }
   \item{mapFun}{
-    A function which takes an \link[Biobase]{ExpressionSet} object and
-    returns a \link{GRanges}, or \link{GRangesList} object which
+    A function which takes an \link[Biobase]{ExpressionSet} object
+    and returns a \link[GenomicRanges]{GRanges}, or
+    \link[GenomicRanges]{GRangesList} object which
     corresponds to the genomic ranges used in the ExpressionSet.  The
     \link[base]{rownames} of the returned \link[GenomicRanges]{GRanges}
     are used to match the \link[Biobase]{featureNames} of the
@@ -65,8 +66,8 @@ geneRangeMapper(txDbPackage, key = "ENTREZID")
   function} that maps the features to ranges.  It then returns a
   \link{RangedSummarizedExperiment} object that corresponds to the input.
 
-  The range mapping functions return a \link{GRanges} object, with the
-  \code{rownames} corresponding to the \link[Biobase]{featureNames} of
+  The range mapping functions return a \link[GenomicRanges]{GRanges} object,
+  with the \code{rownames} corresponding to the \link[Biobase]{featureNames} of
   the \link[Biobase]{ExpressionSet} object.
 }
 

@@ -6,8 +6,9 @@
 
 \description{
     \code{makeSummarizedExperimentFromDataFrame} uses \code{data.frame}
-    or \code{DataFrame} column names to create a \link{GRanges} object for the
-    \code{rowRanges} of the resulting \link{SummarizedExperiment} object.
+    or \code{DataFrame} column names to create a \link[GenomicRanges]{GRanges}
+    object for the \code{rowRanges} of the resulting \link{SummarizedExperiment}
+    object.
     It requires that non-range data columns be coercible into a \code{numeric}
     \code{matrix} for the \link{SummarizedExperiment} constructor. All columns
     that are not part of the row ranges attribute are assumed to be experiment
@@ -16,8 +17,8 @@
     assay.
 
     If metadata columns are to be kept, one can first construct the row ranges
-    attribute by using the \link{makeGRangesFromDataFrame} function and
-    subsequently creating the \link{SummarizedExperiment}.
+    attribute by using the \link[GenomicRanges]{makeGRangesFromDataFrame}
+    function and subsequently creating the \link{SummarizedExperiment}.
 }
 
 \usage{
@@ -33,11 +34,13 @@ makeSummarizedExperimentFromDataFrame(df,
         \code{as.data.frame(df)}.
     }
     \item{...}{
-        Additional arguments passed on to \link{makeGRangesFromDataFrame}
+        Additional arguments passed on to
+        \link[GenomicRanges]{makeGRangesFromDataFrame}
     }
     \item{seqinfo}{
-        Either \code{NULL}, or a \link{Seqinfo} object, or a character vector
-        of seqlevels, or a named numeric vector of sequence lengths.
+        Either \code{NULL}, or a \link[Seqinfo]{Seqinfo} object, or a
+        character vector of seqlevels, or a named numeric vector of
+        sequence lengths.
         When not \code{NULL}, it must be compatible with the genomic ranges
         in \code{df} i.e. it must include at least the sequence levels
         represented in \code{df}.
@@ -46,7 +49,7 @@ makeSummarizedExperimentFromDataFrame(df,
         \code{TRUE} or \code{FALSE} (the default).
         If \code{TRUE}, then the start positions of the genomic ranges in
         \code{df} are considered to be \emph{0-based} and are converted to
-        \emph{1-based} in the returned \link{GRanges} object.
+        \emph{1-based} in the returned \link[GenomicRanges]{GRanges} object.
         This feature is intended to make it more convenient to handle input
         that contains data obtained from resources using the "0-based
         start" convention. A notorious example of such resource is the UCSC
@@ -61,7 +64,8 @@ A \link{RangedSummarizedExperiment} object with rowRanges and a single assay
 }
 \seealso{
   \itemize{
-      \item \link{makeGRangesFromDataFrame} 
+      \item \code{\link[GenomicRanges]{makeGRangesFromDataFrame}} in the
+            \pkg{GenomicRanges} package.
   }
 }
 

@@ -2,7 +2,6 @@ import(methods)
 importFrom(utils, read.delim, .DollarNames)
 importFrom(stats, setNames)
 importFrom(tools, file_path_as_absolute)
-importClassFrom(Matrix, Matrix)  # for the "acbind" and "arbind" methods
 import(BiocGenerics)
 importFrom(MatrixGenerics, rowRanges)
 import(S4Vectors)
@@ -10,7 +9,7 @@ import(IRanges)
 import(Seqinfo)
 import(GenomicRanges)
 import(Biobase)
-import(S4Arrays)
+importFrom(S4Arrays, arbind, acbind)
 import(DelayedArray)
 
 
@@ -52,6 +51,9 @@ exportMethods(
     saveRDS,
     updateObject,
 
+    ## Generics defined in MatrixGenerics:
+    rowRanges,
+
     ## Generics defined in S4Vectors:
     showAsCell,
     "metadata<-",
@@ -77,8 +79,7 @@ exportMethods(
     seqnames, "seqnames<-",
 
     ## Generics defined in DelayedArray:
-    acbind, arbind,
-    rowRanges, realize
+    realize
 )
 
 

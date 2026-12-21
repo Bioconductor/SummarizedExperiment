@@ -89,8 +89,9 @@
   The SummarizedExperiment class is a matrix-like container where rows
   represent features of interest (e.g. genes, transcripts, exons, etc...)
   and columns represent samples (with sample data summarized as a
-  \link{DataFrame}). A SummarizedExperiment object contains one or more
-  assays, each represented by a matrix-like object of numeric or other mode.
+  \link[S4Vectors]{DataFrame}). A SummarizedExperiment object contains one
+  or more assays, each represented by a matrix-like object of numeric or
+  other mode.
 
   Note that SummarizedExperiment is the parent of the
   \link{RangedSummarizedExperiment} class which means that all the methods
@@ -180,8 +181,9 @@ colData(x, ...) <- value
     the matrices in \code{assays}.
   }
   \item{colData}{
-    An optional \link{DataFrame} describing the samples. Row names on
-    \code{colData}, if present, become the column names of the returned object.
+    An optional \link[S4Vectors]{DataFrame} describing the samples.
+    Row names on \code{colData}, if present, become the column names of
+    the returned object.
   }
   \item{metadata}{
     An optional \code{list} of arbitrary content describing the overall
@@ -304,24 +306,24 @@ colData(x, ...) <- value
 
   The rows of a SummarizedExperiment object represent features
   of interest. Information about these features is stored in a
-  \link{DataFrame} object, accessible using the function
-  \code{rowData}. The \link{DataFrame} must have as many rows
+  \link[S4Vectors]{DataFrame} object, accessible using the function
+  \code{rowData}. The \link[S4Vectors]{DataFrame} must have as many rows
   as there are rows in the SummarizedExperiment object, with each row
-  of the \link{DataFrame} providing information on the feature in the
-  corresponding row of the SummarizedExperiment object. Columns of the
-  \link{DataFrame} represent different attributes of the features
-  of interest, e.g., gene or transcript IDs, etc.
+  of the \link[S4Vectors]{DataFrame} providing information on the feature
+  in the corresponding row of the SummarizedExperiment object. Columns of
+  the \link[S4Vectors]{DataFrame} represent different attributes of the
+  features of interest, e.g., gene or transcript IDs, etc.
 
   Each column of a SummarizedExperiment object represents a sample.
-  Information about the samples are stored in a \link{DataFrame},
+  Information about the samples are stored in a \link[S4Vectors]{DataFrame},
   accessible using the function \code{colData}, described below.
-  The \link{DataFrame} must have as many rows as there are
+  The \link[S4Vectors]{DataFrame} must have as many rows as there are
   columns in the SummarizedExperiment object, with each row of the
-  \link{DataFrame} providing information on the sample in the
+  \link[S4Vectors]{DataFrame} providing information on the sample in the
   corresponding column of the SummarizedExperiment object.
-  Columns of the \link{DataFrame} represent different sample
+  Columns of the \link[S4Vectors]{DataFrame} represent different sample
   attributes, e.g., tissue of origin, etc. Columns of the
-  \link{DataFrame} can themselves be annotated (via the
+  \link[S4Vectors]{DataFrame} can themselves be annotated (via the
   \code{\link[S4Vectors]{mcols}} function). Column names typically
   provide a short identifier unique to each sample.
 
@@ -334,13 +336,13 @@ colData(x, ...) <- value
 
   The SummarizedExperiment container is appropriate for matrix-like
   data. The data are accessed using the \code{assays} function,
-  described below. This returns a \link{SimpleList} object. Each
-  element of the list must itself be a matrix (of any mode) and must
+  described below. This returns a \link[S4Vectors]{SimpleList} object.
+  Each element of the list must itself be a matrix (of any mode) and must
   have dimensions that are the same as the dimensions of the
   SummarizedExperiment in which they are stored. Row and column
   names of each matrix must either be \code{NULL} or match those of the
   SummarizedExperiment during construction. It is convenient for
-  the elements of \link{SimpleList} of assays to be named.
+  the elements of \link[S4Vectors]{SimpleList} of assays to be named.
 
 }
 
@@ -367,11 +369,12 @@ colData(x, ...) <- value
      set the names of \code{assay()} elements.}
 
     \item{\code{rowData(x, use.names=TRUE)}, \code{rowData(x) <- value}:}{
-      Get or set the row data. \code{value} is a \link{DataFrame} object.}
+      Get or set the row data. \code{value} is a \link[S4Vectors]{DataFrame}
+      object.}
 
     \item{\code{colData(x)}, \code{colData(x) <- value}:}{Get or set the
-      column data. \code{value} is a \link{DataFrame} object. Row
-      names of \code{value} must be \code{NULL} or consistent with the
+      column data. \code{value} is a \link[S4Vectors]{DataFrame} object.
+      Row names of \code{value} must be \code{NULL} or consistent with the
       existing column names of \code{x}.}
 
     \item{\code{metadata(x)}, \code{metadata(x) <- value}:}{Get or set
@@ -496,10 +499,11 @@ colData(x, ...) <- value
       by position. A mixture of named and unnamed assays will throw an error.
 
       If \code{delayed=TRUE}, assay matrices are wrapped in
-      \code{\link{DelayedArray}}s to avoid any extra memory allocation during
-      the matrix \code{rbind}ing. Otherwise, the matrices are combined as-is;
-      note that this may still return \code{DelayedMatrix}s if the inputs were
-      also \code{DelayedMatrix} objects.
+      \code{\link[DelayedArray]{DelayedArray}}s to avoid any extra memory
+      allocation during the matrix \code{rbind}ing. Otherwise, the matrices
+      are combined as-is; note that this may still return
+      \code{DelayedMatrix}s if the inputs were also \code{DelayedMatrix}
+      objects.
 
       If any input is a \code{RangedSummarizedExperiment}, the returned object
       will also be a \code{RangedSummarizedExperiment}. The \code{rowRanges} of
@@ -549,10 +553,10 @@ colData(x, ...) <- value
       error.
 
       If \code{delayed=TRUE}, assay matrices are wrapped in
-      \code{\link{DelayedArray}}s to avoid any extra memory allocation during
-      the matrix \code{rbind}ing. Otherwise, the matrices are combined as-is;
-      note that this may still return \code{DelayedMatrix}s if the inputs were
-      also \code{DelayedMatrix} objects.
+      \code{\link[DelayedArray]{DelayedArray}}s to avoid any extra memory
+      allocation during the matrix \code{rbind}ing. Otherwise, the matrices
+      are combined as-is; note that this may still return \code{DelayedMatrix}s
+      if the inputs were also \code{DelayedMatrix} objects.
 
       If any input is a \code{RangedSummarizedExperiment}, the returned object
       will also be a \code{RangedSummarizedExperiment}. The \code{rowRanges} of
